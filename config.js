@@ -3,8 +3,8 @@
    Edite só este arquivo para trocar contato, preços e checkout.
    ============================================================ */
 window.EVIGIA = {
-  // WhatsApp comercial (só números, com DDI 55). TROCAR.
-  whatsapp: "5500000000000",
+  // WhatsApp comercial (só números, com DDI 55).
+  whatsapp: "5544999914796",
   email: "contato@evigia.com.br",
   instagram: "evigia",
 
