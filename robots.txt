@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://evigia.com.br/sitemap.xml
+Sitemap: https://evigia.quorix.com.br/sitemap.xml

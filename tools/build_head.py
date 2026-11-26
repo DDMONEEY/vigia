@@ -3,7 +3,7 @@
 import re, json, html, os, sys
 P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "index.html")
 src = open(P, encoding="utf-8").read()
-URL = "https://evigia.com.br/"
+URL = "https://evigia.quorix.com.br/"
 TITLE = "Software de Monitoramento de Funcionários para PMEs | eVigia"
 DESC = ("Monitore a produtividade, bloqueie pendrive, sites e programas e receba alertas na hora. "
         "A partir de R$ 19,90 por máquina. Teste grátis por 7 dias.")
