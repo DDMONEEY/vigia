@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eVigia — Identidade visual</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070C18">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bk{padding:72px 0;border-bottom:1px solid var(--line)}
+    .bk h2{font-size:1.8rem;margin-bottom:8px}.bk>.wrap>p{color:var(--muted);margin-bottom:32px;max-width:65ch}
+    .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .lg{border-radius:20px;border:1px solid var(--line);min-height:220px;display:grid;place-items:center;gap:10px;padding:30px}
+    .lg small{font:500 12px var(--f-mono);color:var(--muted)}
+    .lg--dark{background:var(--ink-950)}.lg--light{background:#F4F7FB;color:#0B1222}.lg--light small{color:#5A6880}
+    .lg--grad{background:var(--grad)}
+    .lockup{display:flex;align-items:center;gap:14px;font:700 2.6rem var(--f-head);letter-spacing:-.03em}
+    .lockup b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lg--light .lockup b{background:linear-gradient(135deg,#0FBF7E,#0E8FA6);-webkit-background-clip:text;background-clip:text}
+    .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+    .sw div{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--ink-800)}
+    .sw i{display:block;height:110px}
+    .sw p{padding:12px 14px;font-size:14px}.sw code{display:block;font:500 12px var(--f-mono);color:var(--muted)}
+    .type{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .type div{padding:26px;border-radius:16px;border:1px solid var(--line);background:var(--ink-800)}
+    .type .s{font-size:3rem;line-height:1;margin:10px 0}
+    .voice{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .voice div{padding:26px;border-radius:16px;border:1px solid var(--line);background:var(--ink-800)}
+    .voice ul{margin-top:12px;padding-left:18px;color:var(--muted);display:grid;gap:8px}
+    .do{border-color:rgba(42,245,168,.4)!important}.dont{border-color:rgba(255,84,112,.4)!important}
+    @media(max-width:820px){.logos,.type,.voice{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav__in">
+  <a href="index.html" class="brand"><img src="assets/logo.svg" alt="" width="34" height="34"><span class="brand__word"><b>e</b>Vigia</span></a>
+  <a href="index.html" class="btn btn--ghost btn--sm">← Voltar ao site</a>
+</div></header>
+
+<section class="bk"><div class="wrap">
+  <span class="kicker">Manual de marca</span>
+  <h1 style="font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:16px">Identidade visual eVigia</h1>
+  <p style="color:var(--muted);font-size:1.1rem;max-width:65ch">O símbolo junta um <b style="color:var(--text)">escudo</b> (proteção) e um <b style="color:var(--text)">olho</b> (visão). A mensagem é: o eVigia enxerga para proteger. O verde-sinal lembra “sistema ativo, tudo sob controle”, e o âmbar fica reservado para alertas.</p>
+</div></section>
+
+<section class="bk"><div class="wrap">
+  <h2>Logo</h2><p>Use sempre o símbolo + “eVigia” com o “e” minúsculo em destaque. Espaço livre mínimo ao redor = altura do “e”.</p>
+  <div class="logos">
+    <div class="lg lg--dark"><div class="lockup"><img src="assets/logo.svg" width="64" height="64" alt=""><span><b>e</b>Vigia</span></div><small>Principal · fundo escuro</small></div>
+    <div class="lg lg--light"><div class="lockup"><img src="assets/logo.svg" width="64" height="64" alt=""><span><b>e</b>Vigia</span></div><small>Fundo claro</small></div>
+    <div class="lg lg--dark"><img src="assets/logo.svg" width="110" height="110" alt=""><small>Símbolo · ícone do app, favicon, avatar</small></div>
+  </div>
+</div></section>
+
+<section class="bk"><div class="wrap">
+  <h2>Cores</h2><p>Fundo sempre escuro (azul-noite). Verde-sinal para ações e marca. Âmbar e vermelho só para alertas e bloqueios.</p>
+  <div class="sw">
+    <div><i style="background:#2AF5A8"></i><p>Verde Sinal<code>#2AF5A8</code></p></div>
+    <div><i style="background:#14B8D4"></i><p>Ciano Radar<code>#14B8D4</code></p></div>
+    <div><i style="background:linear-gradient(135deg,#2AF5A8,#14B8D4)"></i><p>Gradiente da marca<code>135° verde → ciano</code></p></div>
+    <div><i style="background:#070C18"></i><p>Azul Noite<code>#070C18</code></p></div>
+    <div><i style="background:#111A2E"></i><p>Painel<code>#111A2E</code></p></div>
+    <div><i style="background:#E8EEF8"></i><p>Texto<code>#E8EEF8</code></p></div>
+    <div><i style="background:#FFB020"></i><p>Âmbar Alerta<code>#FFB020</code></p></div>
+    <div><i style="background:#FF5470"></i><p>Vermelho Bloqueio<code>#FF5470</code></p></div>
+  </div>
+</div></section>
+
+<section class="bk"><div class="wrap">
+  <h2>Tipografia</h2><p>Todas gratuitas no Google Fonts.</p>
+  <div class="type">
+    <div><small class="kicker">Títulos</small><div class="s" style="font-family:var(--f-head);font-weight:800">Sora</div><p style="color:var(--muted)">Geométrica e firme. Pesos 600–800.</p></div>
+    <div><small class="kicker">Texto</small><div class="s" style="font-family:var(--f-body)">Inter</div><p style="color:var(--muted)">Leitura fácil em tela. Pesos 400–600.</p></div>
+    <div><small class="kicker">Dados / painel</small><div class="s" style="font-family:var(--f-mono);font-size:2.2rem">Mono</div><p style="color:var(--muted)">JetBrains Mono para números, horários e tags.</p></div>
+  </div>
+</div></section>
+
+<section class="bk"><div class="wrap">
+  <h2>Tom de voz</h2><p>Direto, seguro e prático, como um gerente de segurança que resolve. Fala com o dono da empresa, sem tecniquês.</p>
+  <div class="voice">
+    <div class="do"><b>Fale assim</b><ul><li>“Bloqueie pendrive em 1 clique.”</li><li>“Aviso na hora, não no fim do mês.”</li><li>“Veja tudo. Bloqueie o que importa. Aja na hora.”</li></ul></div>
+    <div class="dont"><b>Evite</b><ul><li>Tom de espionagem ou ameaça ao funcionário</li><li>Termos técnicos sem explicação</li><li>Promessas que o sistema não cumpre</li></ul></div>
+  </div>
+  <p style="margin-top:28px;color:var(--muted)"><b style="color:var(--text)">Slogan:</b> Veja tudo. Bloqueie o que importa. Aja na hora. &nbsp;·&nbsp; <b style="color:var(--text)">Curto:</b> Seu computador da empresa, sob controle.</p>
+</div></section>
+</body>
+</html>
