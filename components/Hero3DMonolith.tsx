@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { HERO_MODES, HeroCubeMode } from '@/lib/evigia-data';
-import { SentinelEyeCanvas } from './SentinelEyeCanvas';
+import { NetworkCoreCanvas } from './NetworkCoreCanvas';
 import { ArrowRightGlyph } from './BrandMark';
 
 export function Hero3DMonolith() {
@@ -81,7 +81,7 @@ export function Hero3DMonolith() {
             <div className="w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#040406]">
               {/* Pure unobstructed 3D viewport */}
               <div className="relative">
-                <SentinelEyeCanvas mode={mode} />
+                <NetworkCoreCanvas mode={mode} />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717A]"
