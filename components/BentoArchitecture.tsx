@@ -106,6 +106,12 @@ export function BentoArchitecture() {
                   Cadastre os pendrives oficiais da empresa e bloqueie qualquer
                   dispositivo desconhecido automaticamente, com aviso imediato.
                 </p>
+                <a
+                  href="/recursos/bloqueio-de-pendrive-usb"
+                  className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#3ECF8E] hover:text-[#6EE7B7]"
+                >
+                  Saiba mais sobre o bloqueio de pendrive →
+                </a>
               </div>
               <span className="font-mono text-xs tabular-nums text-[#3ECF8E]">
                 {blockedCount} bloqueados
@@ -154,6 +160,12 @@ export function BentoArchitecture() {
                 Cadastre termos sensíveis e receba alertas no mesmo minuto em
                 que forem pesquisados na web.
               </p>
+              <a
+                href="/recursos/radar-de-palavras"
+                className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#3ECF8E] hover:text-[#6EE7B7]"
+                >
+                Saiba mais sobre o Radar de Palavras →
+              </a>
 
               <form onSubmit={handleAddTerm} className="mt-5 flex gap-2">
                 <label htmlFor="bento-radar-input" className="sr-only">
