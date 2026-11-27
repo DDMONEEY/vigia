@@ -231,6 +231,9 @@ export function LaunchCtaFooter() {
               <a href="#conformidade" className="hover:text-[#FAFAFA]">
                 Conformidade
               </a>
+              <a href="/politica-de-uso" className="hover:text-[#FAFAFA]">
+                Modelo de política de uso
+              </a>
               <a href="#faq" className="hover:text-[#FAFAFA]">
                 Dúvidas
               </a>

@@ -267,14 +267,10 @@ export function PricingAndGovernance() {
               </p>
 
               <a
-                href={buildWhatsAppUrl(
-                  'Olá! Quero o modelo de política de uso e termo de ciência do eVigia.'
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/politica-de-uso"
                 className="mt-7 inline-flex items-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-[#FAFAFA] whitespace-nowrap transition-colors hover:border-white/[0.28] hover:bg-white/[0.06]"
               >
-                <span>Solicitar modelo de política de uso</span>
+                <span>Gerar política de uso grátis</span>
                 <ArrowRightGlyph className="h-4 w-4" />
               </a>
 

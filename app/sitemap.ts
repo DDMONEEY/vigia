@@ -2,5 +2,8 @@ import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/evigia-data';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: `${SITE_URL}/`, lastModified: new Date('2026-11-27') }];
+  return [
+    { url: `${SITE_URL}/`, lastModified: new Date('2026-11-27') },
+    { url: `${SITE_URL}/politica-de-uso`, lastModified: new Date('2026-11-27') },
+  ];
 }

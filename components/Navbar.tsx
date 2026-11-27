@@ -4,10 +4,10 @@ import { useState } from 'react';
 import { BrandLogoMark, MenuGlyph } from './BrandMark';
 
 const NAV_LINKS = [
-  { label: 'Arquitetura', href: '#arquitetura' },
-  { label: 'Simulador', href: '#simulador' },
-  { label: 'Planos', href: '#planos' },
-  { label: 'Conformidade', href: '#conformidade' },
+  { label: 'Arquitetura', href: '/#arquitetura' },
+  { label: 'Simulador', href: '/#simulador' },
+  { label: 'Planos', href: '/#planos' },
+  { label: 'Política de uso', href: '/politica-de-uso' },
 ];
 
 export function Navbar() {
@@ -17,7 +17,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#000000]/92">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6">
         <a
-          href="#top"
+          href="/"
           className="inline-flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.02em] text-[#FAFAFA] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3ECF8E]"
         >
           <BrandLogoMark className="h-5 w-5 text-[#FAFAFA]" />
@@ -41,7 +41,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href="#comecar"
+            href="/#comecar"
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#FAFAFA] px-4 py-2 text-[13px] font-semibold text-[#000000] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E4E4E7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3ECF8E]"
           >
             Começar teste grátis
@@ -73,7 +73,7 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href="#comecar"
+              href="/#comecar"
               onClick={() => setMenuOpen(false)}
               className="mt-2 inline-flex items-center justify-center rounded-lg bg-[#FAFAFA] px-4 py-2.5 text-sm font-semibold text-[#000000]"
             >

@@ -117,3 +117,15 @@ input[type="range"].evigia-slider:focus-visible {
     transform: none !important;
   }
 }
+
+/* Impressão dos modelos de documento: folha branca e margens normais */
+@media print {
+  @page {
+    margin: 18mm 16mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+  }
+}

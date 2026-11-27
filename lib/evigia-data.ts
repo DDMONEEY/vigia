@@ -333,7 +333,7 @@ export const GOVERNANCE_PILLARS = [
     index: '02',
     title: 'Transparência e ciência prévia',
     description:
-      'Disponibilizamos modelo de política de uso e termo de ciência para revisão com o seu jurídico antes da ativação.',
+      'Modelo grátis de política de uso, termo de ciência e comunicado à equipe, pronto para revisar com o seu jurídico antes da ativação.',
   },
   {
     index: '03',
