@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { FAQS, PLANS, SITE_URL } from '@/lib/evigia-data';
+import { SITE_URL } from '@/lib/evigia-data';
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -71,35 +71,6 @@ const jsonLd = [
     name: 'eVigia',
     inLanguage: 'pt-BR',
     publisher: { '@id': `${SITE_URL}/#organization` },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': `${SITE_URL}/#software`,
-    name: 'eVigia',
-    description: DESCRIPTION,
-    url: `${SITE_URL}/`,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Windows',
-    inLanguage: 'pt-BR',
-    publisher: { '@id': `${SITE_URL}/#organization` },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: Math.min(...PLANS.map((p) => p.monthlyPrice)).toFixed(2),
-      highPrice: Math.max(...PLANS.map((p) => p.monthlyPrice)).toFixed(2),
-      priceCurrency: 'BRL',
-      offerCount: PLANS.length,
-      url: `${SITE_URL}/#planos`,
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQS.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: { '@type': 'Answer', text: f.answer },
-    })),
   },
 ];
 

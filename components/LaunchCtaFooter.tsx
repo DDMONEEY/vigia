@@ -234,6 +234,18 @@ export function LaunchCtaFooter() {
               <a href="/politica-de-uso" className="hover:text-[#FAFAFA]">
                 Modelo de política de uso
               </a>
+              <a href="/recursos/bloqueio-de-pendrive-usb" className="hover:text-[#FAFAFA]">
+                Bloqueio de pendrive
+              </a>
+              <a href="/recursos/radar-de-palavras" className="hover:text-[#FAFAFA]">
+                Radar de Palavras
+              </a>
+              <a href="/monitoramento-home-office" className="hover:text-[#FAFAFA]">
+                Monitoramento de home office
+              </a>
+              <a href="/lgpd-monitoramento-de-funcionarios" className="hover:text-[#FAFAFA]">
+                É legal monitorar funcionários?
+              </a>
               <a href="#faq" className="hover:text-[#FAFAFA]">
                 Dúvidas
               </a>
