@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { HERO_MODES, HeroCubeMode } from '@/lib/evigia-data';
-import { VaultCubeCanvas } from './VaultCubeCanvas';
+import { SentinelEyeCanvas } from './SentinelEyeCanvas';
 import { ArrowRightGlyph } from './BrandMark';
 
 export function Hero3DMonolith() {
@@ -81,7 +81,37 @@ export function Hero3DMonolith() {
             <div className="w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#040406]">
               {/* Pure unobstructed 3D viewport */}
               <div className="relative">
-                <VaultCubeCanvas mode={mode} />
+                <SentinelEyeCanvas mode={mode} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between p-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717A]"
+                >
+                  <span>eVigia · Sentinela</span>
+                  <span className="flex items-center gap-1.5 text-[#FAFAFA]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#EF4444]" />
+                    Ao vivo
+                  </span>
+                </div>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between p-4 font-mono text-[10px] uppercase tracking-[0.14em] text-[#71717A]"
+                >
+                  <span>
+                    Modo:{' '}
+                    <span
+                      className={
+                        mode === 'radar'
+                          ? 'text-[#F59E0B]'
+                          : mode === 'antiburla'
+                            ? 'text-[#38BDF8]'
+                            : 'text-[#3ECF8E]'
+                      }
+                    >
+                      {activeMode.label}
+                    </span>
+                  </span>
+                  <span className="hidden sm:inline">Mova o cursor</span>
+                </div>
               </div>
 
               {/* Clean bottom control dock below the 3D scene (zero canvas occlusion) */}
