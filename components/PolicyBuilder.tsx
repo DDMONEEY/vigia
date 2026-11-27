@@ -21,6 +21,29 @@ const TABS: { id: TabId; label: string; file: string }[] = [
   { id: 'comunicado', label: 'Comunicado à equipe', file: 'comunicado-a-equipe' },
 ];
 
+/** Marca d'água do eVigia: escudo com olho + nome, repetidos em diagonal. */
+function Watermark() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden print:fixed print:inset-0">
+      <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="evigia-wm" width="300" height="190" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+            <g transform="translate(40 70)" opacity="0.09">
+              <g transform="scale(2.1)">
+                <path d="M12 2.75L4.25 5.85V11.6C4.25 16.25 7.55 20.15 12 21.45C16.45 20.15 19.75 16.25 19.75 11.6V5.85L12 2.75Z" fill="none" stroke="#18181B" strokeWidth="1.5" strokeLinejoin="round" />
+                <path d="M7.75 12C9 9.95 10.45 9 12 9C13.55 9 15 9.95 16.25 12C15 14.05 13.55 15 12 15C10.45 15 9 14.05 7.75 12Z" fill="none" stroke="#16A34A" strokeWidth="1.5" strokeLinejoin="round" />
+                <circle cx="12" cy="12" r="1.5" fill="#16A34A" />
+              </g>
+              <text x="62" y="36" fontFamily="Plus Jakarta Sans, Arial, sans-serif" fontSize="34" fontWeight="700" fill="#18181B" letterSpacing="-1">eVigia</text>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#evigia-wm)" />
+      </svg>
+    </div>
+  );
+}
+
 const inputCls =
   'mt-1.5 w-full rounded-lg border border-white/[0.12] bg-[#030304] px-3 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#52525B] focus:border-[#3ECF8E] focus:outline-none';
 
@@ -156,7 +179,9 @@ export function PolicyBuilder() {
           </div>
         </div>
 
-        <article className="mt-5 rounded-2xl bg-[#FAFAFA] px-7 py-9 text-[#18181B] shadow-[0_30px_80px_-40px_rgba(62,207,142,0.35)] sm:px-12 sm:py-12 print:mt-0 print:rounded-none print:p-0 print:shadow-none">
+        <article className="relative isolate mt-5 overflow-hidden rounded-2xl bg-[#FAFAFA] px-7 py-9 text-[#18181B] shadow-[0_30px_80px_-40px_rgba(62,207,142,0.35)] sm:px-12 sm:py-12 print:mt-0 print:overflow-visible print:rounded-none print:bg-transparent print:p-0 print:shadow-none">
+          <Watermark />
+          <div className="relative z-10">
           <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#09090B] sm:text-2xl">{doc.title}</h2>
           {doc.subtitle && <p className="mt-1 text-sm text-[#52525B]">{doc.subtitle}</p>}
           <div className="mt-7 space-y-5 text-[14.5px] leading-relaxed">
@@ -186,6 +211,7 @@ export function PolicyBuilder() {
           <p className="mt-10 border-t border-[#E4E4E7] pt-4 text-xs text-[#71717A]">
             Modelo fornecido pelo eVigia. Revise com o jurídico da sua empresa antes de usar. Não constitui aconselhamento jurídico.
           </p>
+          </div>
         </article>
       </section>
     </div>
