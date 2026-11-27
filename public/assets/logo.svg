@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2AF5A8"/>
+      <stop offset="1" stop-color="#14B8D4"/>
+    </linearGradient>
+  </defs>
+  <!-- escudo -->
+  <path d="M32 4 54 12v18c0 14-9.4 25.4-22 30C19.4 55.4 10 44 10 30V12L32 4Z" fill="#0B1222" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- olho -->
+  <path d="M17 32c4.2-6.6 9.3-10 15-10s10.8 3.4 15 10c-4.2 6.6-9.3 10-15 10s-10.8-3.4-15-10Z" stroke="url(#g)" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="5.5" fill="url(#g)"/>
+  <circle cx="34" cy="30" r="1.6" fill="#0B1222"/>
+</svg>
