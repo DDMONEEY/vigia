@@ -164,9 +164,11 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
     };
     fitCamera(width, height);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, alpha: true, powerPreference: 'high-performance' });
+    // Em telas Retina a densidade 1.5 já fica nítida e custa bem menos para a placa de vídeo.
+    const dpr = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl && dpr < 1.5, alpha: true, powerPreference: 'low-power' });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     renderer.domElement.style.display = 'block';
@@ -401,7 +403,7 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
     let disposed = false;
     let lastTime = performance.now();
     const schedule = () => {
-      if (disposed || !visible) return;
+      if (disposed || !visible || document.hidden) return;
       if (isSoftwareGl) frameId = window.setTimeout(tick, 50);
       else frameId = requestAnimationFrame(tick);
     };
@@ -414,6 +416,13 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
       }
     });
     visibilityObserver.observe(container);
+    const onTabVisibility = () => {
+      if (!document.hidden && visible) {
+        lastTime = performance.now();
+        schedule();
+      }
+    };
+    document.addEventListener('visibilitychange', onTabVisibility);
 
     const motion = reduceMotion ? 0.3 : 1;
     const tmp = new THREE.Vector3();
@@ -568,6 +577,7 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
       window.clearTimeout(frameId);
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
+      document.removeEventListener('visibilitychange', onTabVisibility);
       window.removeEventListener('pointermove', onPointerMove);
       [icoGeo, edgesGeo, vertGeo, scleraGeo, haloGeo, limbusGeo, irisGeo, pupilGeo, pupilRingGeo, corneaGeo, glintGeo, ...bandGeos, glowGeo, nodeGeo, linkGeo, pulseGeo, shieldGeo, dustGeo, ...ringGeos].forEach((g) => g.dispose());
       [edgesMat, vertMat, scleraMat, haloMat, bandMat, limbusMat, irisMat, pupilMat, pupilRingMat, corneaMat, glintMat, glowMat, nodeMat, nodeDimMat, alertMat, linkMat, pulseMat, shieldMat, dustMat, ...ringMats].forEach((mm) => mm.dispose());

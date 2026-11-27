@@ -37,7 +37,7 @@ export function LaunchCtaFooter() {
         {/* Resend-inspired obsidian horizon radial beam */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-44 left-1/2 h-[380px] w-[900px] -translate-x-1/2 rounded-full opacity-20 blur-[130px]"
+          className="pointer-events-none absolute -bottom-44 left-1/2 h-[380px] w-[900px] -translate-x-1/2 rounded-full opacity-20"
           style={{
             background:
               'radial-gradient(ellipse at center, #3ECF8E 0%, transparent 70%)',

@@ -82,6 +82,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
+      data-scroll-behavior="smooth"
       className={`${plusJakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} dark`}
     >
       <body

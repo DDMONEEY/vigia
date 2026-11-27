@@ -45,7 +45,7 @@ export function LandingPage({ page }: { page: SeoPage }) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 left-[-10%] h-[480px] w-[640px] rounded-full opacity-20 blur-[140px]"
+            className="pointer-events-none absolute -top-32 left-[-10%] h-[480px] w-[640px] rounded-full opacity-20"
             style={{ background: 'radial-gradient(circle, #3ECF8E 0%, transparent 70%)' }}
           />
           <div className="relative mx-auto max-w-[1200px] px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">

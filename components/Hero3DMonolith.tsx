@@ -30,7 +30,7 @@ export function Hero3DMonolith() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[560px] w-[720px] rounded-full opacity-20 blur-[140px]"
+        className="pointer-events-none absolute -top-24 right-[-10%] h-[560px] w-[720px] rounded-full opacity-20"
         style={{
           background:
             mode === 'radar'
