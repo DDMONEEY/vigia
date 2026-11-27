@@ -43,6 +43,77 @@ function createDotTexture(): THREE.CanvasTexture {
   return new THREE.CanvasTexture(c);
 }
 
+/** Textura da íris: fibras radiais, criptas e marcações de mira. */
+function createIrisTexture(): THREE.CanvasTexture {
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  if (ctx) {
+    const cx = size / 2;
+    const rnd = seeded(11);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, size, size);
+    const g = ctx.createRadialGradient(cx, cx, size * 0.08, cx, cx, size * 0.5);
+    g.addColorStop(0, 'rgba(255,255,255,1)');
+    g.addColorStop(0.2, 'rgba(255,255,255,0.8)');
+    g.addColorStop(0.55, 'rgba(255,255,255,0.32)');
+    g.addColorStop(0.84, 'rgba(255,255,255,0.14)');
+    g.addColorStop(0.93, 'rgba(255,255,255,0.65)');
+    g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cx, size / 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 1400; i++) {
+      const a = rnd() * Math.PI * 2;
+      const r0 = size * (0.1 + rnd() * 0.08);
+      const r1 = size * (0.3 + rnd() * 0.17);
+      const bend = (rnd() - 0.5) * 0.25;
+      ctx.strokeStyle = `rgba(255,255,255,${0.05 + rnd() * 0.35})`;
+      ctx.lineWidth = 0.5 + rnd() * 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cx + Math.sin(a) * r0);
+      ctx.quadraticCurveTo(cx + Math.cos(a + bend) * ((r0 + r1) / 2), cx + Math.sin(a + bend) * ((r0 + r1) / 2), cx + Math.cos(a + bend * 1.6) * r1, cx + Math.sin(a + bend * 1.6) * r1);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 60; i++) {
+      const a = rnd() * Math.PI * 2;
+      const r = size * (0.2 + rnd() * 0.2);
+      ctx.fillStyle = `rgba(0,0,0,${0.25 + rnd() * 0.4})`;
+      ctx.beginPath();
+      ctx.ellipse(cx + Math.cos(a) * r, cx + Math.sin(a) * r, 2 + rnd() * 7, 1 + rnd() * 3, a, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 1.5;
+    for (const f of [0.205, 0.33, 0.43]) {
+      ctx.beginPath();
+      ctx.arc(cx, cx, size * f, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 120; i++) {
+      const a = (i / 120) * Math.PI * 2;
+      const major = i % 10 === 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+      ctx.lineWidth = major ? 2.5 : 1.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * size * 0.445, cx + Math.sin(a) * size * 0.445);
+      ctx.lineTo(cx + Math.cos(a) * size * (major ? 0.485 : 0.468), cx + Math.sin(a) * size * (major ? 0.485 : 0.468));
+      ctx.stroke();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+const EYE_R = 0.66;
+const IRIS_R = 0.36;
+const MODE_PUPIL: Record<HeroCubeMode, number> = { usb: 0.24, radar: 0.36, antiburla: 0.29 };
+
 interface OrbitNode {
   mesh: THREE.Mesh;
   axis: THREE.Vector3;
@@ -116,7 +187,7 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
     key.position.set(-3, 4, 5);
     scene.add(key);
     const accentLight = new THREE.PointLight(accent, 6, 10, 1.6);
-    accentLight.position.set(0, 0, 0);
+    accentLight.position.set(0.3, 0.5, 2.4);
     scene.add(accentLight);
 
     const root = new THREE.Group();
@@ -143,12 +214,69 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
     core.add(new THREE.Points(vertGeo, vertMat));
 
     // Núcleo facetado translúcido
-    const innerGeo = new THREE.IcosahedronGeometry(0.8, 1);
-    const innerMat = new THREE.MeshStandardMaterial({ color: accent.clone(), emissive: accent.clone(), emissiveIntensity: 0.35, flatShading: true, transparent: true, opacity: 0.32, roughness: 0.4, metalness: 0.1, depthWrite: false });
-    const inner = new THREE.Mesh(innerGeo, innerMat);
-    core.add(inner);
+    // ---------- Olho 3D no centro (fica no grupo raiz para não girar com a esfera) ----------
+    const eye = new THREE.Group();
+    root.add(eye);
+    const irisTexture = createIrisTexture();
+    irisTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const capAngle = Math.asin(IRIS_R / EYE_R);
+    const scleraGeo = new THREE.SphereGeometry(EYE_R, 64, 48, 0, Math.PI * 2, capAngle, Math.PI - capAngle);
+    scleraGeo.rotateX(Math.PI / 2);
+    const scleraMat = new THREE.MeshStandardMaterial({ color: 0x1c2533, metalness: 0.25, roughness: 0.3, side: THREE.DoubleSide });
+    eye.add(new THREE.Mesh(scleraGeo, scleraMat));
+    // Contorno de luz (halo) para destacar o volume do globo
+    const haloGeo = new THREE.SphereGeometry(EYE_R * 1.06, 48, 32);
+    const haloMat = new THREE.MeshBasicMaterial({ color: accent.clone(), transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide, toneMapped: false });
+    eye.add(new THREE.Mesh(haloGeo, haloMat));
+    // Faixas de latitude em neon no globo
+    const bandGeos: THREE.BufferGeometry[] = [];
+    const bandMat = new THREE.MeshBasicMaterial({ color: accent.clone(), transparent: true, opacity: 0.8, toneMapped: false });
+    for (const z of [0.22, -0.18]) {
+      const r = Math.sqrt(EYE_R * EYE_R - z * z) + 0.003;
+      const g = new THREE.TorusGeometry(r, 0.006, 6, 96);
+      bandGeos.push(g);
+      const band = new THREE.Mesh(g, bandMat);
+      band.position.z = z;
+      eye.add(band);
+    }
+    const irisZ = Math.cos(capAngle) * EYE_R - 0.012;
+    const limbusGeo = new THREE.TorusGeometry(IRIS_R + 0.006, 0.014, 12, 96);
+    const limbusMat = new THREE.MeshBasicMaterial({ color: accent.clone(), toneMapped: false });
+    const limbus = new THREE.Mesh(limbusGeo, limbusMat);
+    limbus.position.z = irisZ + 0.008;
+    eye.add(limbus);
+    const irisGeo = new THREE.CircleGeometry(IRIS_R, 96);
+    const irisMat = new THREE.MeshStandardMaterial({ color: 0x020304, emissive: accent.clone(), emissiveMap: irisTexture, emissiveIntensity: 1.25, roughness: 0.5, metalness: 0 });
+    const irisMesh = new THREE.Mesh(irisGeo, irisMat);
+    irisMesh.position.z = irisZ;
+    eye.add(irisMesh);
+    const pupilGeo = new THREE.CircleGeometry(1, 64);
+    const pupilMat = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const pupil = new THREE.Mesh(pupilGeo, pupilMat);
+    pupil.position.z = irisZ + 0.003;
+    eye.add(pupil);
+    const pupilRingGeo = new THREE.RingGeometry(1, 1.16, 64);
+    const pupilRingMat = new THREE.MeshBasicMaterial({ color: accent.clone(), transparent: true, opacity: 0.95, toneMapped: false });
+    const pupilRing = new THREE.Mesh(pupilRingGeo, pupilRingMat);
+    pupilRing.position.z = irisZ + 0.004;
+    eye.add(pupilRing);
+    const corneaR = 0.44;
+    const corneaAngle = Math.asin((IRIS_R + 0.02) / corneaR);
+    const corneaGeo = new THREE.SphereGeometry(corneaR, 48, 16, 0, Math.PI * 2, 0, corneaAngle);
+    corneaGeo.rotateX(Math.PI / 2);
+    const corneaMat = new THREE.MeshPhongMaterial({ color: 0xffffff, specular: 0xffffff, shininess: 140, transparent: true, opacity: 0.16, depthWrite: false });
+    const cornea = new THREE.Mesh(corneaGeo, corneaMat);
+    cornea.position.z = irisZ + 0.008 - corneaR * Math.cos(corneaAngle);
+    eye.add(cornea);
+    const glintGeo = new THREE.CircleGeometry(1, 24);
+    const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff, map: dotTexture, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false });
+    const glint = new THREE.Mesh(glintGeo, glintMat);
+    glint.scale.set(0.07, 0.05, 1);
+    glint.rotation.z = 0.6;
+    glint.position.set(-0.12, 0.13, irisZ + 0.17);
+    eye.add(glint);
     const glowGeo = new THREE.SphereGeometry(0.95, 32, 32);
-    const glowMat = new THREE.MeshBasicMaterial({ color: accent.clone(), transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+    const glowMat = new THREE.MeshBasicMaterial({ color: accent.clone(), transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.BackSide });
     core.add(new THREE.Mesh(glowGeo, glowMat));
 
     // Anéis de órbita
@@ -250,7 +378,9 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
     // Inclinação seguindo o cursor
     const tilt = { x: 0, y: 0 };
     const tiltTarget = { x: 0, y: 0 };
+    let lastPointer = -10;
     const onPointerMove = (e: PointerEvent) => {
+      lastPointer = performance.now() * 0.001;
       const rect = container.getBoundingClientRect();
       tiltTarget.x = THREE.MathUtils.clamp((e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth * 0.5), -1, 1);
       tiltTarget.y = THREE.MathUtils.clamp((e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight * 0.5), -1, 1);
@@ -290,6 +420,10 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
     const tmpQ = new THREE.Quaternion();
     const worldVerts = verts.map((v) => v.clone());
     let elapsed = 0;
+    const look = { x: 0, y: 0 };
+    const lookTarget = { x: 0, y: 0 };
+    let nextSaccade = 0;
+    let pupilR = MODE_PUPIL[modeRef.current];
     let nextBlock = 1.5;
     let blockAt = -10;
     let blockIdx = 0;
@@ -308,7 +442,7 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
       accentTarget.setHex(MODE_COLOR[m]);
       accent.lerp(accentTarget, 1 - Math.exp(-7 * rawDt));
       accentDark.copy(accent).multiplyScalar(0.55);
-      for (const c of [edgesMat.color, vertMat.color, innerMat.color, innerMat.emissive, glowMat.color, linkMat.color, pulseMat.color, dustMat.color, nodeMat.color, nodeMat.emissive, accentLight.color, ...ringMats.map((r) => r.color)]) {
+      for (const c of [edgesMat.color, vertMat.color, irisMat.emissive, limbusMat.color, pupilRingMat.color, bandMat.color, haloMat.color, glowMat.color, linkMat.color, pulseMat.color, dustMat.color, nodeMat.color, nodeMat.emissive, accentLight.color, ...ringMats.map((r) => r.color)]) {
         c.copy(accent);
       }
       nodeDimMat.color.copy(accentDark);
@@ -320,8 +454,6 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
       const speed = m === 'radar' ? 2.2 : 1;
       core.rotation.y += dt * 0.25 * speed * motion;
       core.rotation.x = 0.25 + Math.sin(t * 0.4) * 0.08;
-      inner.rotation.y -= dt * 0.5 * speed * motion;
-      inner.rotation.z += dt * 0.3 * motion;
       root.rotation.y = tilt.x * 0.5;
       root.rotation.x = tilt.y * 0.35;
       rings.forEach((r, i) => {
@@ -330,9 +462,8 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
 
       // Pulsação do núcleo
       const pulse = m === 'radar' ? 0.5 + 0.5 * Math.sin(t * 5) : 0.5 + 0.5 * Math.sin(t * 2);
-      innerMat.emissiveIntensity = 0.25 + pulse * 0.35;
+      irisMat.emissiveIntensity = 1.1 + pulse * 0.3;
       glowMat.opacity = 0.06 + pulse * 0.06;
-      inner.scale.setScalar(1 + pulse * 0.04);
 
       // Vértices da geodésica em coordenadas do grupo raiz (para as ligações)
       core.updateMatrix();
@@ -345,6 +476,30 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
         nextBlock = elapsed + (m === 'usb' ? 1.6 : 2.8);
       }
       const sinceBlock = elapsed - blockAt;
+
+      // Olho: segue o cursor; parado, olha em volta
+      if (t - lastPointer > 2.2) {
+        if (!reduceMotion && t > nextSaccade) {
+          lookTarget.x = (Math.random() * 2 - 1) * 0.9;
+          lookTarget.y = (Math.random() * 2 - 1) * 0.6;
+          nextSaccade = t + 0.8 + Math.random() * 1.8;
+        }
+      } else {
+        lookTarget.x = tiltTarget.x;
+        lookTarget.y = tiltTarget.y;
+      }
+      look.x = THREE.MathUtils.damp(look.x, lookTarget.x, 12, dt);
+      look.y = THREE.MathUtils.damp(look.y, lookTarget.y, 12, dt);
+      eye.rotation.y = look.x * 0.75 - root.rotation.y;
+      eye.rotation.x = look.y * 0.55 - root.rotation.x;
+      let pupilTarget = MODE_PUPIL[m];
+      if (m === 'antiburla') pupilTarget += Math.sin(t * 6) * 0.03;
+      if (sinceBlock < 0.5) pupilTarget *= 0.6; // contrai quando barra um alerta
+      pupilR = THREE.MathUtils.damp(pupilR, pupilTarget, 9, rawDt);
+      const pr = pupilR * IRIS_R;
+      pupil.scale.set(pr, pr, 1);
+      pupilRing.scale.set(pr, pr, 1);
+      irisMesh.rotation.z += dt * (m === 'radar' ? 0.35 : 0.06) * motion;
       shieldMat.opacity = Math.max(0, 0.75 - sinceBlock * 1.4);
       shield.lookAt(camera.position);
 
@@ -414,9 +569,10 @@ export function NetworkCoreCanvas({ mode }: NetworkCoreCanvasProps) {
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
-      [icoGeo, edgesGeo, vertGeo, innerGeo, glowGeo, nodeGeo, linkGeo, pulseGeo, shieldGeo, dustGeo, ...ringGeos].forEach((g) => g.dispose());
-      [edgesMat, vertMat, innerMat, glowMat, nodeMat, nodeDimMat, alertMat, linkMat, pulseMat, shieldMat, dustMat, ...ringMats].forEach((mm) => mm.dispose());
+      [icoGeo, edgesGeo, vertGeo, scleraGeo, haloGeo, limbusGeo, irisGeo, pupilGeo, pupilRingGeo, corneaGeo, glintGeo, ...bandGeos, glowGeo, nodeGeo, linkGeo, pulseGeo, shieldGeo, dustGeo, ...ringGeos].forEach((g) => g.dispose());
+      [edgesMat, vertMat, scleraMat, haloMat, bandMat, limbusMat, irisMat, pupilMat, pupilRingMat, corneaMat, glintMat, glowMat, nodeMat, nodeDimMat, alertMat, linkMat, pulseMat, shieldMat, dustMat, ...ringMats].forEach((mm) => mm.dispose());
       dotTexture.dispose();
+      irisTexture.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) container.removeChild(renderer.domElement);
     };
