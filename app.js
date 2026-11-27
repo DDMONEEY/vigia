@@ -155,8 +155,53 @@
     io2.observe(hero); if (fin) io2.observe(fin);
   }
 
+
+  /* ---------- Vitrine de recursos (abas) ---------- */
+  const tabs = document.querySelectorAll(".show__tab");
+  if (tabs.length) {
+    const panes = document.querySelectorAll(".show__pane");
+    const pick = (name) => {
+      tabs.forEach((t) => { const on = t.dataset.tab === name; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", on); });
+      panes.forEach((p) => { const on = p.dataset.pane === name; p.hidden = !on; p.classList.toggle("is-on", on); });
+    };
+    let auto = null, i = 0;
+    const order = [...tabs].map((t) => t.dataset.tab);
+    const stop = () => { clearInterval(auto); auto = null; };
+    tabs.forEach((t) => t.addEventListener("click", () => { stop(); pick(t.dataset.tab); }));
+    // troca sozinha enquanto a vitrine está visível e ninguém clicou
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = $("show");
+    if (!reduce && "IntersectionObserver" in window) {
+      let touched = false;
+      show.addEventListener("pointerenter", () => { touched = true; stop(); });
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !touched && !auto) auto = setInterval(() => { i = (i + 1) % order.length; pick(order[i]); }, 4500);
+        else if (!e.isIntersecting) stop();
+      }, { threshold: 0.4 }).observe(show);
+    }
+  }
+
+  /* ---------- Brilho que segue o mouse ---------- */
+  document.querySelectorAll(".feat, .plan, .steps li, .lgpd__list li").forEach((el) =>
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    })
+  );
+
+  /* ---------- Barra de progresso da leitura ---------- */
+  const bar = $("progress");
+  if (bar) {
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    };
+    addEventListener("scroll", upd, { passive: true }); upd();
+  }
+
   /* ---------- Animação ao rolar ---------- */
-  const els = document.querySelectorAll(".head, .pcard, .fbig, .feat, .steps li, .plan, .lgpd__list li, .calc, .table-wrap, .segs, .lead-form");
+  const els = document.querySelectorAll(".head, .story__row, .show, .feat, .steps li, .plan, .risk, .lgpd__list li, .calc, .table-wrap, .segs, .lead-form");
   if ("IntersectionObserver" in window) {
     els.forEach((el) => el.classList.add("reveal"));
     const io = new IntersectionObserver((entries) =>

@@ -181,6 +181,8 @@
   </script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
 
 <!-- Ícones -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -245,6 +247,8 @@
 
     <!-- Painel interativo -->
     <div class="demo" id="demo">
+      <div class="float float--a" aria-hidden="true"><i class="float__dot float__dot--red"></i><span><b>Pendrive bloqueado</b>PC-FINANCEIRO-02 · agora</span></div>
+      <div class="float float--b" aria-hidden="true"><i class="float__dot float__dot--amber"></i><span><b>Radar de Palavras</b>“lista de clientes” · há 1 min</span></div>
       <div class="mock" aria-label="Simulação do painel do eVigia">
         <div class="mock__bar">
           <span class="mock__dots"><i></i><i></i><i></i></span>
@@ -308,24 +312,28 @@
   <div class="wrap">
     <div class="head">
       <span class="kicker">O problema</span>
-      <h2>Relatório no fim do mês não evita prejuízo.</h2>
-      <p>A maioria dos sistemas só mostra o que já aconteceu. Quando você descobre que a lista de clientes saiu num pendrive, o estrago já está feito.</p>
+      <h2>O mesmo dia. Dois finais diferentes.</h2>
+      <p>A maioria dos sistemas só mostra o que já aconteceu. Veja três momentos de um dia comum, com e sem o eVigia.</p>
     </div>
-    <div class="cards3">
-      <article class="pcard">
-        <span class="pcard__ico pcard__ico--red"><svg class="ico"><use href="#i-leak"/></svg></span>
-        <h3>Dados que saem pela porta USB</h3>
-        <p>Um pendrive basta para levar sua base de clientes, contratos e tabela de preços.</p>
+    <div class="story">
+      <div class="story__head" aria-hidden="true"><span>O que acontece</span><span class="bad">Sem o eVigia</span><span class="good">Com o eVigia</span></div>
+
+      <article class="story__row">
+        <div class="story__when"><time>09:12</time><b>Financeiro</b><p>Alguém pluga um pendrive pessoal no computador.</p></div>
+        <div class="story__cell story__cell--bad"><span class="story__tag">Sem o eVigia</span><p>A planilha de clientes é copiada em segundos. Ninguém fica sabendo.</p></div>
+        <div class="story__cell story__cell--good"><span class="story__tag">Com o eVigia</span><p><b>Pendrive bloqueado na hora.</b> Você recebe o aviso com a máquina, o horário e o modelo do dispositivo.</p></div>
       </article>
-      <article class="pcard">
-        <span class="pcard__ico pcard__ico--amber"><svg class="ico"><use href="#i-clock"/></svg></span>
-        <h3>Horas pagas e perdidas</h3>
-        <p>Redes sociais, vídeos e apostas no expediente viram um custo que não aparece na folha.</p>
+
+      <article class="story__row">
+        <div class="story__when"><time>11:40</time><b>Vendas</b><p>Uma pesquisa na internet: “como exportar lista de clientes”.</p></div>
+        <div class="story__cell story__cell--bad"><span class="story__tag">Sem o eVigia</span><p>Passa despercebido. Você só descobre quando um cliente conta que o concorrente o procurou.</p></div>
+        <div class="story__cell story__cell--good"><span class="story__tag">Com o eVigia</span><p><b>O Radar de Palavras avisa no mesmo minuto.</b> Dá tempo de agir antes de o dado sair.</p></div>
       </article>
-      <article class="pcard">
-        <span class="pcard__ico pcard__ico--blue"><svg class="ico"><use href="#i-flag"/></svg></span>
-        <h3>Sinais que passam batido</h3>
-        <p>Pesquisas pelo nome do concorrente ou por como copiar arquivos mostram o risco antes de ele virar problema.</p>
+
+      <article class="story__row">
+        <div class="story__when"><time>15:05</time><b>Atendimento</b><p>Um site de apostas aberto no meio do expediente.</p></div>
+        <div class="story__cell story__cell--bad"><span class="story__tag">Sem o eVigia</span><p>Uma ou duas horas por dia, todos os dias, pagas por você.</p></div>
+        <div class="story__cell story__cell--good"><span class="story__tag">Com o eVigia</span><p><b>Site bloqueado.</b> A tentativa fica registrada e o tempo de cada pessoa aparece no relatório.</p></div>
       </article>
     </div>
 
@@ -364,38 +372,92 @@
       <p>Produtividade, segurança e controle em um único painel na web.</p>
     </div>
 
-    <div class="feat-hero">
-      <article class="fbig">
-        <span class="badge">Difícil de achar em outros</span>
-        <h3>Bloqueio de pendrive e USB</h3>
-        <p>O objetivo não é proibir pendrive: é liberar os da empresa e bloquear o resto. Cada tentativa vira um aviso com máquina, horário e modelo do dispositivo.</p>
-        <ul class="ticks"><li>Lista de dispositivos liberados</li><li>Registro de tudo que foi conectado</li><li>Aviso na hora no painel</li></ul>
-        <div class="usbviz" aria-hidden="true">
-          <span class="usbviz__dev">SanDisk 64GB</span><span class="usbviz__line"></span><span class="usbviz__stop">BLOQUEADO</span>
+    <div class="show" id="show">
+      <div class="show__tabs" role="tablist" aria-label="Recursos em destaque">
+        <button class="show__tab is-on" role="tab" aria-selected="true" data-tab="usb"><svg class="ico"><use href="#i-usb"/></svg><span><b>Bloqueio de pendrive</b><small>Libere os da empresa, bloqueie o resto</small></span></button>
+        <button class="show__tab" role="tab" aria-selected="false" data-tab="radar"><svg class="ico"><use href="#i-radar"/></svg><span><b>Radar de Palavras</b><small>Aviso quando pesquisam o que não devem</small></span></button>
+        <button class="show__tab" role="tab" aria-selected="false" data-tab="sites"><svg class="ico"><use href="#i-block"/></svg><span><b>Bloqueio de sites e programas</b><small>Por setor, por pessoa e por horário</small></span></button>
+        <button class="show__tab" role="tab" aria-selected="false" data-tab="prod"><svg class="ico"><use href="#i-chart"/></svg><span><b>Produtividade</b><small>Quem produz e onde o tempo vai</small></span></button>
+      </div>
+
+      <div class="show__stage">
+        <div class="show__pane is-on" data-pane="usb" role="tabpanel">
+          <div class="show__copy">
+            <span class="badge">Difícil de achar em outros</span>
+            <h3>Bloqueio de pendrive e USB</h3>
+            <p>O objetivo não é proibir pendrive: é liberar os da empresa e bloquear o resto. Cada tentativa vira um aviso com máquina, horário e modelo do dispositivo.</p>
+            <ul class="ticks"><li>Lista de dispositivos liberados</li><li>Registro de tudo que foi conectado</li><li>Aviso na hora no painel</li></ul>
+          </div>
+          <div class="ui" aria-hidden="true">
+            <div class="ui__bar"><span>Dispositivos USB</span><em>Exemplo</em></div>
+            <div class="ui__row"><span class="ui__name">Pendrive Kingston <small>da empresa</small></span><span class="pill pill--ok">Liberado</span></div>
+            <div class="ui__row"><span class="ui__name">SanDisk 64GB <small>desconhecido</small></span><span class="pill pill--no">Bloqueado</span></div>
+            <div class="ui__row"><span class="ui__name">HD externo Seagate <small>desconhecido</small></span><span class="pill pill--no">Bloqueado</span></div>
+            <div class="ui__row"><span class="ui__name">Celular via cabo <small>desconhecido</small></span><span class="pill pill--no">Bloqueado</span></div>
+            <div class="ui__log"><i class="float__dot float__dot--red"></i>09:12 · PC-FINANCEIRO-02 tentou usar SanDisk 64GB</div>
+          </div>
         </div>
-      </article>
-      <article class="fbig">
-        <span class="badge">Só no eVigia</span>
-        <h3>Radar de Palavras</h3>
-        <p>Monte sua lista de palavras de risco. Quando alguém pesquisar uma delas na internet, o alerta aparece no painel com máquina, usuário e horário.</p>
-        <div class="chips"><span>nome do concorrente</span><span>lista de clientes</span><span>tabela de preços</span><span>apostas</span><span>+ a sua lista</span></div>
-        <div class="radarviz" aria-hidden="true">
-          <span class="radarviz__q">“como exportar lista de clientes”</span>
-          <span class="radarviz__hit">palavra da lista detectada</span>
+
+        <div class="show__pane" data-pane="radar" role="tabpanel" hidden>
+          <div class="show__copy">
+            <span class="badge">Só no eVigia</span>
+            <h3>Radar de Palavras</h3>
+            <p>Monte sua lista de palavras de risco. Quando alguém pesquisar uma delas na internet, o alerta aparece no painel com máquina, usuário e horário.</p>
+            <ul class="ticks"><li>Você monta a lista do seu jeito</li><li>Alerta no mesmo minuto</li><li>Histórico de cada ocorrência</li></ul>
+          </div>
+          <div class="ui" aria-hidden="true">
+            <div class="ui__bar"><span>Sua lista de risco</span><em>Exemplo</em></div>
+            <div class="chips"><span>nome do concorrente</span><span>lista de clientes</span><span>tabela de preços</span><span>apostas</span><span>+ adicionar</span></div>
+            <div class="ui__sub">Ocorrências de hoje</div>
+            <div class="ui__row"><span class="ui__name">“como exportar lista de clientes” <small>PC-VENDAS-05</small></span><span class="ui__time">11:40</span></div>
+            <div class="ui__row"><span class="ui__name">“tabela de preços pdf” <small>PC-COMERCIAL-03</small></span><span class="ui__time">14:22</span></div>
+          </div>
         </div>
-      </article>
+
+        <div class="show__pane" data-pane="sites" role="tabpanel" hidden>
+          <div class="show__copy">
+            <span class="badge">Controle</span>
+            <h3>Bloqueio de sites e programas</h3>
+            <p>Redes sociais, jogos, apostas ou qualquer programa. Você define por setor ou por pessoa e escolhe os horários em que a regra vale.</p>
+            <ul class="ticks"><li>Regras por setor e por pessoa</li><li>Horários livres, como o almoço</li><li>Cada tentativa fica registrada</li></ul>
+          </div>
+          <div class="ui" aria-hidden="true">
+            <div class="ui__bar"><span>Regras do setor Vendas</span><em>Exemplo</em></div>
+            <div class="ui__row"><span class="ui__name">Apostas <small>sempre</small></span><span class="pill pill--no">Bloqueado</span></div>
+            <div class="ui__row"><span class="ui__name">Redes sociais <small>08h às 18h</small></span><span class="pill pill--no">Bloqueado</span></div>
+            <div class="ui__row"><span class="ui__name">Vídeos <small>liberado das 12h às 13h</small></span><span class="pill pill--mid">Com horário</span></div>
+            <div class="ui__row"><span class="ui__name">Jogos <small>programas</small></span><span class="pill pill--no">Bloqueado</span></div>
+            <div class="ui__row"><span class="ui__name">CRM e e-mail <small>trabalho</small></span><span class="pill pill--ok">Liberado</span></div>
+          </div>
+        </div>
+
+        <div class="show__pane" data-pane="prod" role="tabpanel" hidden>
+          <div class="show__copy">
+            <span class="badge">Gestão</span>
+            <h3>Produtividade por pessoa</h3>
+            <p>Sites e programas classificados em produtivo, neutro ou improdutivo. Você vê quem entrega, quem está sobrecarregado e onde o tempo da equipe vai.</p>
+            <ul class="ticks"><li>Ranking por pessoa e por setor</li><li>Mapa por hora do dia</li><li>Anti-burla: mexedor de mouse não conta</li></ul>
+          </div>
+          <div class="ui" aria-hidden="true">
+            <div class="ui__bar"><span>Hoje, por pessoa</span><em>Exemplo</em></div>
+            <div class="rank"><span>Ana</span><i style="--p:94%"></i><b>94%</b></div>
+            <div class="rank"><span>Bruno</span><i style="--p:88%"></i><b>88%</b></div>
+            <div class="rank"><span>Carla</span><i style="--p:81%"></i><b>81%</b></div>
+            <div class="rank rank--mid"><span>Diego</span><i style="--p:63%"></i><b>63%</b></div>
+            <div class="rank rank--low"><span>Edu</span><i style="--p:41%"></i><b>41%</b></div>
+          </div>
+        </div>
+      </div>
     </div>
 
+    <h3 class="more">E tudo o mais que você espera de um monitor</h3>
     <div class="grid-feat">
       <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-bolt"/></svg></span><h3>Alertas em tempo real</h3><p>Regras por site, programa, palavra, ociosidade, pendrive ou horário. O aviso chega no painel no mesmo minuto.</p></article>
-      <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-block"/></svg></span><h3>Bloqueio de sites e programas</h3><p>Redes sociais, jogos, apostas ou qualquer programa, por setor ou por pessoa, nos horários que você define.</p></article>
       <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-screen"/></svg></span><h3>Telas ao vivo</h3><p>Veja quem está online e o que está em cada tela, do celular ou do computador.</p></article>
       <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-camera"/></svg></span><h3>Capturas de tela</h3><p>Prints automáticos no intervalo que você define, organizados por pessoa e horário.</p></article>
-      <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-chart"/></svg></span><h3>Produtividade por pessoa</h3><p>Sites e programas classificados em produtivo, neutro ou improdutivo, com ranking e mapa por hora.</p></article>
       <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-shield"/></svg></span><h3>Anti-burla</h3><p>Detecta mexedor de mouse, tecla presa e movimento artificial. Ocioso é ocioso.</p></article>
       <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-clock"/></svg></span><h3>Jornada e horário</h3><p>Início e fim do expediente, uso fora de hora e linha do tempo do dia de cada pessoa.</p></article>
       <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-file"/></svg></span><h3>Relatórios prontos</h3><p>Exportação em PDF e Excel, com envio automático por período para cada gestor.</p></article>
-      <article class="feat"><span class="feat__ico"><svg class="ico"><use href="#i-users"/></svg></span><h3>Gestores ilimitados</h3><p>Permissões por setor: cada gestor vê só a própria equipe. Gestor não paga.</p></article>
     </div>
   </div>
 </section>
@@ -496,6 +558,7 @@
         <p class="plan__for">Produtividade e proteção contra vazamento.</p>
         <div class="plan__price"><small>R$</small><b class="js-price">29,90</b><span>/máquina/mês</span></div>
         <p class="plan__bill js-bill">cobrado mensalmente</p>
+        <p class="plan__day">Menos de R$ 1 por dia por máquina</p>
         <a href="#" class="btn btn--primary btn--block js-buy">Testar grátis</a>
         <ul class="ticks">
           <li><b>Tudo do Essencial</b></li>
@@ -528,6 +591,15 @@
       <label for="sim-n">Quantas máquinas?</label>
       <input type="number" id="sim-n" min="1" max="9999" value="10" inputmode="numeric">
       <div class="sim__out" id="sim-out"></div>
+    </div>
+
+    <div class="risk">
+      <div class="risk__title"><svg class="ico"><use href="#i-shield"/></svg><h3>Teste sem risco</h3></div>
+      <ul>
+        <li><b>7 dias com tudo liberado</b><span>Você usa o plano escolhido inteiro antes de decidir.</span></li>
+        <li><b>Sem cartão</b><span>Não existe cobrança surpresa no fim do teste.</span></li>
+        <li><b>Sem fidelidade</b><span>No plano mensal, você cancela quando quiser.</span></li>
+      </ul>
     </div>
 
     <div class="enterprise">
