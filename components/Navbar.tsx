@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { BrandLogoMark, ChevronDownGlyph, MenuGlyph } from './BrandMark';
 
@@ -63,7 +64,7 @@ function Dropdown({ group, open, onOpen, onClose }: { group: MenuGroup; open: bo
         <div id={`menu-${group.id}`} className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
           <div className="w-[340px] rounded-2xl border border-white/[0.1] bg-[#08090B] p-2 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)]">
             {group.items.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
@@ -71,7 +72,7 @@ function Dropdown({ group, open, onOpen, onClose }: { group: MenuGroup; open: bo
               >
                 <span className="block text-[13.5px] font-medium text-[#FAFAFA]">{item.label}</span>
                 {item.hint && <span className="mt-0.5 block text-xs text-[#71717A]">{item.hint}</span>}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -103,13 +104,13 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#000000]/92">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-6">
-        <a
+        <Link
           href="/"
           className="inline-flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.02em] text-[#FAFAFA] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3ECF8E]"
         >
           <BrandLogoMark className="h-5 w-5 text-[#FAFAFA]" />
           <span>eVigia</span>
-        </a>
+        </Link>
 
         <nav ref={navRef} aria-label="Principal" className="hidden md:flex items-center gap-8 text-[13px] font-medium text-[#A1A1AA]">
           {NAV.map((entry) =>
@@ -122,20 +123,20 @@ export function Navbar() {
                 onClose={() => setOpenGroup((g) => (g === entry.id ? null : g))}
               />
             ) : (
-              <a key={entry.href} href={entry.href} className={linkCls}>
+              <Link key={entry.href} href={entry.href} className={linkCls}>
                 {entry.label}
-              </a>
+              </Link>
             )
           )}
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
-          <a
+          <Link
             href="/#comecar"
             className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#FAFAFA] px-4 py-2 text-[13px] font-semibold text-[#000000] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#E4E4E7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3ECF8E]"
           >
             Começar teste grátis
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -158,35 +159,35 @@ export function Navbar() {
                   <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#3ECF8E]">{entry.label}</p>
                   <div className="mt-2 flex flex-col">
                     {entry.items.map((item) => (
-                      <a
+                      <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
                         className="py-2 text-base text-[#D4D4D8] transition-colors hover:text-[#FAFAFA]"
                       >
                         {item.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 </div>
               ) : (
-                <a
+                <Link
                   key={entry.href}
                   href={entry.href}
                   onClick={() => setMenuOpen(false)}
                   className="border-b border-white/[0.06] py-3.5 text-base text-[#D4D4D8] transition-colors hover:text-[#FAFAFA]"
                 >
                   {entry.label}
-                </a>
+                </Link>
               )
             )}
-            <a
+            <Link
               href="/#comecar"
               onClick={() => setMenuOpen(false)}
               className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#FAFAFA] px-4 py-2.5 text-sm font-semibold text-[#000000]"
             >
               Começar teste grátis
-            </a>
+            </Link>
           </nav>
         </div>
       )}

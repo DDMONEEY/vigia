@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import {
   BillingCycle,
@@ -266,13 +267,13 @@ export function PricingAndGovernance() {
                 desses limites.
               </p>
 
-              <a
+              <Link
                 href="/politica-de-uso"
                 className="mt-7 inline-flex items-center gap-2 rounded-lg border border-white/[0.14] bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-[#FAFAFA] whitespace-nowrap transition-colors hover:border-white/[0.28] hover:bg-white/[0.06]"
               >
                 <span>Gerar política de uso grátis</span>
                 <ArrowRightGlyph className="h-4 w-4" />
-              </a>
+              </Link>
 
               <p className="mt-6 text-xs leading-relaxed text-[#71717A]">
                 Os recursos do eVigia apoiam a adequação à LGPD, mas a

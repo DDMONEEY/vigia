@@ -2,7 +2,16 @@
 
 import { useState } from 'react';
 import { HERO_MODES, HeroCubeMode } from '@/lib/evigia-data';
-import { NetworkCoreCanvas } from './NetworkCoreCanvas';
+import dynamic from 'next/dynamic';
+
+// A cena 3D (three.js) carrega depois do texto, sem travar a abertura da página.
+const NetworkCoreCanvas = dynamic(
+  () => import('./NetworkCoreCanvas').then((m) => m.NetworkCoreCanvas),
+  {
+    ssr: false,
+    loading: () => <div aria-hidden="true" className="h-[340px] w-full sm:h-[430px] lg:h-[490px]" />,
+  }
+);
 import { ArrowRightGlyph } from './BrandMark';
 
 export function Hero3DMonolith() {

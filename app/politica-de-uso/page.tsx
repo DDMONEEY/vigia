@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Navbar } from '@/components/Navbar';
 import { PolicyBuilder } from '@/components/PolicyBuilder';
@@ -62,20 +63,20 @@ export default function PoliticaDeUsoPage() {
             <h2 className="text-lg font-semibold">Pronto para colocar em prática?</h2>
             <p className="mt-1 text-sm text-[#A1A1AA]">Teste o eVigia por 7 dias, sem cartão, e ative só os recursos que a sua política prevê.</p>
           </div>
-          <a href="/#comecar" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#FAFAFA] px-5 py-2.5 text-sm font-semibold text-[#000000] hover:bg-[#E4E4E7]">
+          <Link href="/#comecar" className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#FAFAFA] px-5 py-2.5 text-sm font-semibold text-[#000000] hover:bg-[#E4E4E7]">
             Liberar 7 dias grátis
-          </a>
+          </Link>
         </section>
       </main>
 
       <footer className="border-t border-white/[0.08] py-10 print:hidden">
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-4 px-6 text-sm text-[#71717A] sm:flex-row sm:items-center">
-          <a href="/" className="inline-flex items-center gap-2.5 font-semibold text-[#FAFAFA]">
+          <Link href="/" className="inline-flex items-center gap-2.5 font-semibold text-[#FAFAFA]">
             <BrandLogoMark className="h-5 w-5 text-[#FAFAFA]" />
             eVigia
-          </a>
+          </Link>
           <div className="flex gap-5">
-            <a href="/#planos" className="hover:text-[#FAFAFA]">Planos</a>
+            <Link href="/#planos" className="hover:text-[#FAFAFA]">Planos</Link>
             <a href={buildWhatsAppUrl('Olá! Tenho uma dúvida sobre a política de uso do eVigia.')} target="_blank" rel="noopener noreferrer" className="hover:text-[#FAFAFA]">WhatsApp</a>
           </div>
         </div>

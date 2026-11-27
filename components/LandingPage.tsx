@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Navbar } from '@/components/Navbar';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { ArrowRightGlyph, BrandLogoMark } from '@/components/BrandMark';
@@ -49,7 +50,7 @@ export function LandingPage({ page }: { page: SeoPage }) {
           />
           <div className="relative mx-auto max-w-[1200px] px-6 pt-10 pb-16 lg:pt-14 lg:pb-20">
             <nav aria-label="Trilha" className="font-mono text-[11px] text-[#71717A]">
-              <a href="/" className="hover:text-[#FAFAFA]">Início</a>
+              <Link href="/" className="hover:text-[#FAFAFA]">Início</Link>
               <span className="mx-2">/</span>
               <span className="text-[#A1A1AA]">{page.crumb}</span>
             </nav>
@@ -59,13 +60,13 @@ export function LandingPage({ page }: { page: SeoPage }) {
             </h1>
             <p className="mt-6 max-w-[62ch] text-[17px] leading-[1.7] text-[#A1A1AA]">{page.lead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
+              <Link
                 href="/#comecar"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#FAFAFA] px-6 py-3 text-sm font-semibold text-[#000000] hover:bg-[#E4E4E7]"
               >
                 Testar grátis por 7 dias
                 <ArrowRightGlyph className="h-4 w-4" />
-              </a>
+              </Link>
               <a
                 href={buildWhatsAppUrl(`Olá! Vim pela página "${page.crumb}" do eVigia e quero saber mais.`)}
                 target="_blank"
@@ -151,24 +152,24 @@ export function LandingPage({ page }: { page: SeoPage }) {
                     Sem cartão e sem fidelidade. A partir de R$ 19,90 por máquina, com gestores ilimitados.
                   </p>
                   {page.plan && <p className="mt-3 font-mono text-xs text-[#3ECF8E]">{page.plan}</p>}
-                  <a
+                  <Link
                     href="/#comecar"
                     className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#3ECF8E] px-5 py-2.5 text-sm font-semibold text-[#000000] hover:bg-[#52DEA0]"
                   >
                     Liberar meu teste
                     <ArrowRightGlyph className="h-4 w-4" />
-                  </a>
-                  <a href="/#planos" className="mt-3 block text-center text-xs text-[#A1A1AA] underline underline-offset-4 hover:text-[#FAFAFA]">
+                  </Link>
+                  <Link href="/#planos" className="mt-3 block text-center text-xs text-[#A1A1AA] underline underline-offset-4 hover:text-[#FAFAFA]">
                     Ver planos e preços
-                  </a>
+                  </Link>
                 </div>
                 <div className="rounded-2xl border border-white/[0.09] bg-[#08090B] p-6">
                   <p className="text-sm font-semibold">Modelo grátis de política de uso</p>
                   <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">Política, termo de ciência e comunicado à equipe, prontos para baixar.</p>
-                  <a href="/politica-de-uso" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3ECF8E] hover:text-[#6EE7B7]">
+                  <Link href="/politica-de-uso" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3ECF8E] hover:text-[#6EE7B7]">
                     Gerar meus documentos
                     <ArrowRightGlyph className="h-4 w-4" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </aside>
@@ -181,7 +182,7 @@ export function LandingPage({ page }: { page: SeoPage }) {
             <p className="font-mono text-xs text-[#3ECF8E]">Continue lendo</p>
             <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
               {related.map((r) => (
-                <a
+                <Link
                   key={r.path}
                   href={r.path}
                   className="group rounded-2xl border border-white/[0.09] bg-[#08090B] p-6 transition-colors hover:border-[#3ECF8E]/40"
@@ -189,7 +190,7 @@ export function LandingPage({ page }: { page: SeoPage }) {
                   <p className="font-mono text-[11px] text-[#71717A]">{r.eyebrow}</p>
                   <p className="mt-2 font-semibold leading-snug group-hover:text-[#3ECF8E]">{r.crumb}</p>
                   <p className="mt-2 line-clamp-2 text-sm text-[#A1A1AA]">{r.description}</p>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -198,16 +199,16 @@ export function LandingPage({ page }: { page: SeoPage }) {
 
       <footer className="border-t border-white/[0.08] py-10">
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-5 px-6 text-sm text-[#71717A] md:flex-row md:items-center">
-          <a href="/" className="inline-flex items-center gap-2.5 font-semibold text-[#FAFAFA]">
+          <Link href="/" className="inline-flex items-center gap-2.5 font-semibold text-[#FAFAFA]">
             <BrandLogoMark className="h-5 w-5 text-[#FAFAFA]" />
             eVigia
-          </a>
+          </Link>
           <nav aria-label="Rodapé" className="flex flex-wrap gap-x-5 gap-y-2">
             {SEO_LIST.map((p) => (
-              <a key={p.path} href={p.path} className="hover:text-[#FAFAFA]">{p.crumb}</a>
+              <Link key={p.path} href={p.path} className="hover:text-[#FAFAFA]">{p.crumb}</Link>
             ))}
-            <a href="/politica-de-uso" className="hover:text-[#FAFAFA]">Modelo de política de uso</a>
-            <a href="/#planos" className="hover:text-[#FAFAFA]">Planos</a>
+            <Link href="/politica-de-uso" className="hover:text-[#FAFAFA]">Modelo de política de uso</Link>
+            <Link href="/#planos" className="hover:text-[#FAFAFA]">Planos</Link>
           </nav>
         </div>
       </footer>
