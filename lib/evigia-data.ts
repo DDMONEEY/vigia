@@ -13,7 +13,7 @@ export interface PlanDefinition {
 }
 
 export const WHATSAPP_NUMBER = '5544999914796';
-export const SITE_URL = 'https://evigia.quorix.com.br';
+export const SITE_URL = 'https://evigia.com.br';
 
 export const HERO_MODES: {
   id: HeroCubeMode;
